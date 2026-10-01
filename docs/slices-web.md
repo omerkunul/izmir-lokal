@@ -16,7 +16,7 @@ Local run: `npm run server` (API on :8787) and `expo start --web --port 8082` (t
 | # | Slice | Scope | Status |
 |---|-------|-------|--------|
 | W1 | Desktop list scroll fix | Desktop list mode scrolls as one page; map mode keeps a fixed split with its own scrolling list. `src/screens/Discovery.tsx` | done |
-| W2 | Shareable URL state | Search, category, filters, sort and list/map view live in the URL query on web, so reload, back and shared links keep them; `?demo=1` survives navigation. Pure encode/decode in `src/domain/query.ts` with tests. | todo |
+| W2 | Shareable URL state | Search, category, filters, sort and list/map view live in the URL query on web, so reload, back and shared links keep them; `?demo=1` survives navigation. Pure encode/decode in `src/domain/query.ts` with tests. | done |
 | W3 | Map and list in sync (desktop) | Hovering or selecting a row highlights its marker, the map fits the current results, sights can be shown on the map. `src/map/CuratedMap.web.tsx` (+ optional props in `src/map/types.ts`). | todo |
 | W4 | Page titles, meta and 404 | Per-route document title and description in both languages, `+not-found` route with a way back. | todo |
 | W5 | Admin on web | Unsaved-changes guard (beforeunload + back), search in the admin list, Enter submits login. `src/app/admin.tsx` | todo |
@@ -25,3 +25,4 @@ Local run: `npm run server` (API on :8787) and `expo start --web --port 8082` (t
 
 ## Shared changes log
 - W1: `src/screens/Discovery.tsx` desktop branch (width ≥ 900, also native tablets) — list mode is one page ScrollView, map mode bounds the list column. Phone layout unchanged.
+- W2: new `src/domain/query.ts` (+ `tests/query.test.ts`); `src/screens/Discovery.tsx` reads initial state from route params and writes it back with `router.setParams` (also runs on native, harmless); `src/state.tsx` web-only `?demo=1` opt-in kept in sessionStorage for the tab (`?demo=0` clears); `src/app/admin.tsx` real-catalog link uses `?demo=0`.

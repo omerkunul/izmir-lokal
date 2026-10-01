@@ -17,6 +17,16 @@ type AppState = {
 const Context = createContext<AppState | null>(null);
 const preferenceKey = 'lokal:preferences:v1';
 const cachedKey = 'lokal:catalog:v1';
+// Web: ?demo=1 opts this browser tab into the fictional fixtures until ?demo=0, so in-app links and reloads keep it.
+function webDemoRequested(): boolean {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return false;
+  const requested = new URLSearchParams(window.location.search).get('demo');
+  try {
+    if (requested === '1') sessionStorage.setItem('lokal:demo', '1');
+    if (requested === '0') sessionStorage.removeItem('lokal:demo');
+    return sessionStorage.getItem('lokal:demo') === '1';
+  } catch { return requested === '1'; }
+}
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>(getLocales()[0]?.languageCode === 'tr' ? 'tr' : 'de');
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -27,7 +37,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [demo] = useState(() => __DEV__ && (process.env.EXPO_PUBLIC_DEMO_MODE === '1' || (Platform.OS === 'web' && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === '1')));
+  const [demo] = useState(() => __DEV__ && (process.env.EXPO_PUBLIC_DEMO_MODE === '1' || webDemoRequested()));
   const writes = useRef(Promise.resolve());
   useEffect(() => { AsyncStorage.getItem(preferenceKey).then(raw => {
     if (!raw) return;
