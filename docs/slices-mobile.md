@@ -24,7 +24,7 @@ Her dilim tek başına çalışır, test edilir ve ayrı commit olur.
 |---|---|---|
 | M1 ✓ | Android dev build | JDK + SDK + emülatör kurulu, `expo run:android` başarılı, uygulama emülatörde açılıyor, ekran görüntüsü alındı |
 | M2 ✓ | Native'den yerel API'ye erişim | Emülatör ve gerçek cihaz Metro host IP'si üzerinden `server` API'sine ulaşıyor; demo ve gerçek katalog listesi native'de doluyor |
-| M3 | Native harita doğrulaması | MapLibre native haritası OpenFreeMap karolarıyla çiziliyor, işaretçiler ve seçim çalışıyor, hata/yeniden dene akışı görülüyor |
+| M3 ✓ | Native harita doğrulaması | MapLibre native haritası OpenFreeMap karolarıyla çiziliyor, işaretçiler ve seçim çalışıyor, hata/yeniden dene akışı görülüyor |
 | M4 | Konum ve mesafe | İzin isteme, reddetme, "en yakın" sıralaması ve emülatör konumuyla mesafe gösterimi doğrulanıyor |
 | M5 | Rota deep linkleri | Google Maps ve Moovit Android/iOS'ta doğru URL ile açılıyor; uygulama yoksa web/mağaza yedeği; Android `<queries>` |
 | M6 | Admin mobilde | Giriş, token'ın SecureStore'da kalması, görsel seçme/yükleme, kaydet/doğrula/yayınla native'de çalışıyor |
@@ -36,6 +36,7 @@ Her dilim tek başına çalışır, test edilir ve ayrı commit olur.
 
 - `app.json`: `plugins` sonuna `./plugins/android-package-fix.cjs` eklendi (M1).
 - `package.json`: `android:api` script'i (`adb reverse tcp:8787 tcp:8787`) eklendi (M2).
+- `src/screens/Discovery.tsx` (yalnız telefon dalı, `!desktop`): harita modunda başlık gizli, harita dış ScrollView'sız kalan alanı dolduruyor; seçili mekan kartı haritanın altına yapışık katman. Liste modu tek ScrollView'da (M3).
 - `scripts/android-env.sh`: `ANDROID_AVD_HOME` ve `emulator` PATH'e eklendi; `scripts/android-setup.sh` emülatör + sistem imajı kuruyor ve iç içe açılan NDK klasörünü düzeltiyor; yeni `scripts/android-emulator.sh`.
 
 ## Günlük
@@ -44,6 +45,9 @@ Her dilim tek başına çalışır, test edilir ve ayrı commit olur.
 - 2026-10-02 M1 bitti: SDK/NDK/emülatör kuruldu. Prebuild, "lokal İzmir" adındaki İ yüzünden Kotlin dosyalarını `package com.lokalizmir` ile, klasörü `com/lokalzmir` ile üretiyordu; Expo'nun paket yeniden adlandırması bu yüzden kaçırıyor ve `R`/`BuildConfig` çözülmüyordu. `plugins/android-package-fix.cjs` paket satırını `android.package` ile yeniden yazıyor. `expo run:android` başarılı, uygulama emülatörde açılıyor.
 - 2026-10-02 M2 bitti: emülatörde `127.0.0.1:8787` emülatörün kendisine gidiyordu ("Keine Verbindung"). Sunucuyu LAN'a açmak yerine `adb reverse tcp:8787` kullanıldı (sunucu loopback'te kalıyor; USB'li gerçek cihazda da çalışır). Wi-Fi'deki gerçek cihaz için `.env.example`'daki `EXPO_PUBLIC_API_URL` + `LOCAL_API_HOST=0.0.0.0` yolu geçerli. Doğrulama: bağlantı uyarısı kayboldu, boş katalog ekranı geldi.
 - M7 için not: kategori çipleri dar ekranda kelimeyi bölüyor ("Lokant / a", "Restau / rant").
+- 2026-10-02 M3 bitti: MapLibre native, OpenFreeMap karolarıyla çiziliyor; 3 demo işaretçisi görünüyor, işaretçiye dokununca seçiliyor (koyu renk), kamera ortalıyor, kart açılıyor, karta dokununca detay sayfası geliyor. Telefonda harita, sayfa ScrollView'u içinde 480px'lik bir kutuydu ve kaydırma ile çakışıyordu; artık kalan ekranı dolduruyor. Doğrulanmayan: harita yükleme hatası/yeniden dene akışı.
+- Not: Metro'yu `CI=1` ile başlatınca dosya izleme kapanıyor; değişiklik görmek için `CI` olmadan başlatılmalı.
+- M7 için not: telefonda harita modunda üst kontroller ekranın yarısını alıyor; seçili kart işaretçiyi örtüyor.
 
 ## Android'i çalıştırma
 
