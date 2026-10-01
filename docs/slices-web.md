@@ -1,0 +1,27 @@
+# Web slices — lokal İzmir
+
+Owner: web thread. Mobile work (android/, native map `src/map/CuratedMap.tsx`, native-only modules) belongs to the mobile thread.
+Shared code (`src/domain`, `src/data`, `server/`, `src/components`, `src/app`) is touched only in small, noted steps (see "Shared changes" below).
+
+Verification per slice: `npm run typecheck`, `npm test`, and the browser at desktop (1280×820) and mobile (375×812) widths.
+Local run: `npm run server` (API on :8787) and `expo start --web --port 8082` (the API CORS allowlist accepts :8081 and :8082; the web thread uses :8082 so Metro on :8081 stays free for mobile).
+
+## Baseline (2026-10-01)
+- tsc clean, 24/24 tests pass.
+- Web renders: empty production catalog, `?demo=1` fixtures, map split view with OpenFreeMap tiles and numbered markers, detail page, admin login.
+- Found: on desktop the list view cannot scroll (the list column has no bounded height, so items past the first screen are unreachable and the toolbar overlaps the title).
+
+## Slices
+
+| # | Slice | Scope | Status |
+|---|-------|-------|--------|
+| W1 | Desktop list scroll fix | Desktop list mode scrolls as one page; map mode keeps a fixed split with its own scrolling list. `src/screens/Discovery.tsx` | done |
+| W2 | Shareable URL state | Search, category, filters, sort and list/map view live in the URL query on web, so reload, back and shared links keep them; `?demo=1` survives navigation. Pure encode/decode in `src/domain/query.ts` with tests. | todo |
+| W3 | Map and list in sync (desktop) | Hovering or selecting a row highlights its marker, the map fits the current results, sights can be shown on the map. `src/map/CuratedMap.web.tsx` (+ optional props in `src/map/types.ts`). | todo |
+| W4 | Page titles, meta and 404 | Per-route document title and description in both languages, `+not-found` route with a way back. | todo |
+| W5 | Admin on web | Unsaved-changes guard (beforeunload + back), search in the admin list, Enter submits login. `src/app/admin.tsx` | todo |
+| W6 | Static export and hosting | `npm run export:web` builds, the `dist/` bundle serves with SPA fallback so `/venue/:id` and `/admin` deep links work; hosting notes (rewrites) in README/docs. | todo |
+| W7 | Accessibility pass | Escape closes sheets, focus returns to the trigger, map markers have names and keyboard focus, contrast check of muted text. | todo |
+
+## Shared changes log
+- W1: `src/screens/Discovery.tsx` desktop branch (width ≥ 900, also native tablets) — list mode is one page ScrollView, map mode bounds the list column. Phone layout unchanged.
