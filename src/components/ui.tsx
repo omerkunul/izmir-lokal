@@ -1,0 +1,23 @@
+import React from 'react';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { X, ChevronDown } from 'lucide-react-native';
+import { colors, common, fonts } from '../theme';
+import { useApp } from '../state';
+
+export function Button({ title, onPress, secondary = false, busy = false, disabled = false, icon, style }: { title: string; onPress: () => void; secondary?: boolean; busy?: boolean; disabled?: boolean; icon?: React.ReactNode; style?: ViewStyle }) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={title} disabled={disabled || busy} onPress={onPress} style={({ pressed }) => [s.button, secondary && s.secondary, (disabled || busy) && { opacity: 0.5 }, pressed && { opacity: 0.8 }, style]}>{busy ? <ActivityIndicator color={secondary ? colors.red : colors.white} /> : icon}<Text style={[s.buttonText, secondary && { color: colors.ink }]}>{title}</Text></Pressable>;
+}
+export function Choice({ title, selected, onPress }: { title: string; selected: boolean; onPress: () => void }) {
+  return <Pressable accessibilityRole="button" accessibilityState={{ selected }} onPress={onPress} style={[s.choice, selected && s.choiceSelected]}><Text style={[s.choiceText, selected && { color: colors.white }]}>{title}</Text></Pressable>;
+}
+export function Field({ label, ...props }: TextInputProps & { label: string }) { return <View style={{ width: '100%' }}><Text style={common.label}>{label}</Text><TextInput accessibilityLabel={label} placeholderTextColor={colors.muted} {...props} style={[common.field, props.multiline && { minHeight: 110, textAlignVertical: 'top' }, props.style]} /></View>; }
+export function Sheet({ visible, title, onClose, children }: { visible: boolean; title: string; onClose: () => void; children: React.ReactNode }) {
+  const { t } = useApp();
+  return <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}><View style={s.scrim}><Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={t('close')} /><View style={s.sheet}><View style={[common.row, { justifyContent: 'space-between', padding: 24, borderBottomWidth: 1, borderBottomColor: colors.line }]}><Text style={[common.heading, { fontSize: 23, lineHeight: 30, flex: 1, minWidth: 0 }]}>{title}</Text><Pressable onPress={onClose} accessibilityLabel={t('close')} style={{ padding: 8 }}><X size={23} color={colors.ink} /></Pressable></View><ScrollView contentContainerStyle={{ padding: 24, gap: 20 }}>{children}</ScrollView></View></View></Modal>;
+}
+export function Select({ title, value, options, onChange }: { title: string; value: string; options: { value: string; label: string; disabled?: boolean }[]; onChange: (value: string) => void }) {
+  const [open, setOpen] = React.useState(false);
+  const label = options.find(o => o.value === value)?.label ?? value;
+  return <><Pressable accessibilityRole="button" accessibilityLabel={`${title}: ${label}`} onPress={() => setOpen(true)} style={s.select}><Text style={s.choiceText}>{label}</Text><ChevronDown size={17} color={colors.ink} /></Pressable><Sheet visible={open} title={title} onClose={() => setOpen(false)}>{options.map(option => <Button key={option.value} title={option.label} secondary={option.value !== value} disabled={option.disabled} onPress={() => { onChange(option.value); setOpen(false); }} />)}</Sheet></>;
+}
+const s = StyleSheet.create({ button: { width: '100%', minHeight: 52, paddingHorizontal: 18, paddingVertical: 14, backgroundColor: colors.red, borderWidth: 1, borderColor: colors.red, borderRadius: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 }, buttonText: { color: colors.white, fontFamily: fonts.bold, fontSize: 15, lineHeight: 22, flexShrink: 1, minWidth: 0, textAlign: 'center' }, secondary: { backgroundColor: colors.white, borderColor: colors.ink }, choice: { minHeight: 44, paddingHorizontal: 18, paddingVertical: 12, backgroundColor: colors.pale, borderWidth: 1, borderColor: colors.line, borderRadius: 0, justifyContent: 'center', alignItems: 'center' }, choiceSelected: { backgroundColor: colors.red, borderColor: colors.red }, choiceText: { fontFamily: fonts.bold, color: colors.ink, fontSize: 13, lineHeight: 19, flexShrink: 1, minWidth: 0, textAlign: 'center' }, select: { borderColor: colors.ink, borderWidth: 1, padding: 12, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 16, borderRadius: 0 }, scrim: { flex: 1, backgroundColor: '#33081180', justifyContent: 'center', alignItems: 'center', padding: 20 }, sheet: { backgroundColor: colors.white, width: '100%', maxWidth: 540, maxHeight: '90%', borderRadius: 0 } });

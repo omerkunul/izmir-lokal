@@ -1,0 +1,25 @@
+export type Language = 'tr' | 'de';
+export type Localized = Record<Language, string>;
+export type Coordinate = { latitude: number; longitude: number };
+export type Provider = 'google' | 'moovit';
+export type TriState = 'yes' | 'no' | 'unknown';
+export const amenityKeys = ['smokeFree', 'airConditioning', 'germanSpeaking', 'accessible', 'outdoor', 'highChair', 'cardPayment', 'wifi', 'reservation'] as const;
+export type Amenity = typeof amenityKeys[number];
+export const categories = ['lokanta', 'restaurant', 'buffet', 'cafe', 'seafood', 'bakery', 'streetFood'] as const;
+export type Category = typeof categories[number];
+export const diets = ['vegetarian', 'vegan', 'halal', 'glutenFree'] as const;
+export type Diet = typeof diets[number];
+export type Destination = Coordinate & { name?: string; placeId?: string; originalUrl: string };
+export type Verification = { status: 'verified' | 'pending' | 'conflict' | 'unresolved'; google?: Destination; moovit?: Destination; distance?: number; checkedAt?: string; error?: string };
+export type Venue = {
+  id: string; kind: 'restaurant' | 'sight'; name: string; district: string; address: string;
+  description: Localized; specialty: Localized; hours: Localized; parkingNotes: Localized; accessNotes: Localized;
+  category: Category; sightCategory: 'culture' | 'nature' | 'history' | 'shopping';
+  price: number; openingYear: number | null; popularity: number; diets: Diet[];
+  amenities: Record<Amenity, TriState>; parking: 'private' | 'nearby' | 'street' | 'none' | 'unknown';
+  photos: string[]; googleUrl: string; moovitUrl: string; coordinates?: Coordinate;
+  status: 'draft' | 'published' | 'archived'; verification: Verification; updatedAt?: string;
+};
+export type Filters = { query: string; categories: Category[]; prices: number[]; diets: Diet[]; amenities: Amenity[]; favoritesOnly?: boolean; favoriteIds?: string[] };
+export type Sort = 'popular' | 'nearest' | 'priceAsc' | 'priceDesc' | 'oldest' | 'newest';
+export const emptyFilters: Filters = { query: '', categories: [], prices: [], diets: [], amenities: [] };

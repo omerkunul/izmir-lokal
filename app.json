@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "lokal İzmir",
+    "slug": "izmir-lokal",
+    "scheme": "izmirlokal",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/lokal-icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.izmirlokal.app",
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": ["comgooglemaps", "moovit"],
+        "CFBundleLocalizations": ["tr", "de"]
+      }
+    },
+    "android": {
+      "package": "com.izmirlokal.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#C8102E",
+        "foregroundImage": "./assets/lokal-foreground.png",
+        "monochromeImage": "./assets/lokal-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/lokal-favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      "expo-secure-store",
+      "expo-font",
+      "@maplibre/maplibre-react-native",
+      ["expo-location", { "locationWhenInUsePermission": "Lokal nutzt deinen Standort für Entfernungen. / Lokal, mesafeleri hesaplamak için konumunu kullanır." }],
+      ["expo-image-picker", { "photosPermission": "Fotos für Orte auswählen. / Mekanlar için fotoğraf seç.", "cameraPermission": false, "microphonePermission": false }]
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+project_id = "izmir-lokal"
+[auth]
+enable_signup = false
+[functions.verify-links]
+verify_jwt = false
+# The function validates the JWT with auth.getUser and checks admin membership itself.
