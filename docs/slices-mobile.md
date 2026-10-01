@@ -39,6 +39,7 @@ Her dilim tek başına çalışır, test edilir ve ayrı commit olur.
 - `src/screens/Discovery.tsx` (yalnız telefon dalı, `!desktop`): harita modunda başlık gizli, harita dış ScrollView'sız kalan alanı dolduruyor; seçili mekan kartı haritanın altına yapışık katman. Liste modu tek ScrollView'da (M3).
 - `src/state.tsx` `locate()`: konum alınınca `originSet` bildirimi gösteriliyor; önceki "konum yok" uyarısı ekranda kalmıyor (M4).
 - `src/app/venue/[id].tsx`: rota uygulaması açılamazsa seçim penceresi kapanıyor, böylece hata bildirimi karartmanın arkasında kalmıyor (M5).
+- `src/data/demo.ts`, `src/state.tsx`, `src/components/VenueImage.tsx`: `demoAllowed` (`__DEV__` veya `EXPO_PUBLIC_PREVIEW_BUILD=1`) eklendi; demo veri artık yalnızca bu bayrakla sideload edilen önizleme APK'sında da açılabiliyor, üretimde kapalı.
 - `scripts/android-env.sh`: `ANDROID_AVD_HOME` ve `emulator` PATH'e eklendi; `scripts/android-setup.sh` emülatör + sistem imajı kuruyor ve iç içe açılan NDK klasörünü düzeltiyor; yeni `scripts/android-emulator.sh`.
 
 ## Günlük
@@ -53,6 +54,7 @@ Her dilim tek başına çalışır, test edilir ve ayrı commit olur.
 - 2026-10-02 M4 bitti (emülatör, `adb emu geo fix 27.1384 38.4237`): izin reddedilince "Standort nicht verfügbar…" uyarısı çıkıyor; izin verilince mesafeler görünüyor (461 m, 1,1 km) ve "Nächste zuerst" sıralaması doğru. Düzeltilen: başarılı konumdan sonra eski ret uyarısı ekranda kalıyordu.
 - 2026-10-02: Dev build kullanıcının Xiaomi telefonuna (USB, `adb reverse`) kuruldu ve açıldı. Xiaomi'de Geliştirici seçeneklerinde "USB üzerinden yükle" açık olmalı, yoksa `INSTALL_FAILED_USER_RESTRICTED`.
 - 2026-10-02 M5 (Android) bitti: Google Maps `https://www.google.com/maps/dir/?api=1&destination=38.426,27.134&travelmode=transit&origin=…` ile açıldı (emülatörde Maps ilk açılış ekranı rotayı yuttu; URL intent'ten doğrulandı). Moovit yüklü değilken "Die Routen-App konnte nicht geöffnet werden." görünüyor; önceden bu uyarı açık kalan pencerenin arkasında kalıyordu.
+- 2026-10-02: Mac'siz çalışan release APK derlendi ve kullanıcının telefonuna kuruldu (`EXPO_PUBLIC_DEMO_MODE=1 EXPO_PUBLIC_PREVIEW_BUILD=1`, arm64, ~60 MB, debug anahtarıyla imzalı). Metro/port yönlendirmesi olmadan açılıyor, TR dili ve 3 demo mekanla.
 
 ## Android'i çalıştırma
 
@@ -62,4 +64,12 @@ scripts/android-emulator.sh         # emülatörü aç, 8081 ve 8787'yi yönlend
 npm run server                      # yerel API (:8787)
 npx expo start --dev-client         # Metro (:8081)
 scripts/android-env.sh npx expo run:android --no-bundler --device lokal_api36
+```
+
+### Bağımsız önizleme APK'sı
+
+```bash
+cd android
+EXPO_PUBLIC_DEMO_MODE=1 EXPO_PUBLIC_PREVIEW_BUILD=1 NODE_ENV=production ../scripts/android-env.sh ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a
+scripts/android-env.sh adb install -r android/app/build/outputs/apk/release/app-release.apk
 ```

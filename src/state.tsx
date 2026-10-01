@@ -4,7 +4,7 @@ import { Platform } from 'react-native';
 import { getLocales } from 'expo-localization';
 import * as Location from 'expo-location';
 import { repository } from './data/repository';
-import { demoVenues } from './data/demo';
+import { demoAllowed, demoVenues } from './data/demo';
 import type { Coordinate, Language, Venue } from './domain/types';
 import { errorMessage, translate, type MessageKey } from './i18n/messages';
 
@@ -37,7 +37,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [demo] = useState(() => __DEV__ && (process.env.EXPO_PUBLIC_DEMO_MODE === '1' || webDemoRequested()));
+  const [demo] = useState(() => demoAllowed && (process.env.EXPO_PUBLIC_DEMO_MODE === '1' || webDemoRequested()));
   const writes = useRef(Promise.resolve());
   useEffect(() => { AsyncStorage.getItem(preferenceKey).then(raw => {
     if (!raw) return;

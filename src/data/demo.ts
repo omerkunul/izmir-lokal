@@ -2,6 +2,10 @@ import { newVenue } from '../domain/validation';
 import { compareDestinations, resolveDirectLink } from '../domain/links';
 import type { Venue } from '../domain/types';
 
+// Fixtures are allowed in development and in sideloaded preview builds (EXPO_PUBLIC_PREVIEW_BUILD=1),
+// never in a production build.
+export const demoAllowed = __DEV__ || process.env.EXPO_PUBLIC_PREVIEW_BUILD === '1';
+
 // Fictional, explicitly opted-in, read-only development fixtures. Never persisted or published.
 function example(id: string, latitude: number, longitude: number, patch: Partial<Venue>): Venue {
   const googleUrl = `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`;
