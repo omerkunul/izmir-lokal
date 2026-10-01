@@ -68,7 +68,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const permission = await Location.requestForegroundPermissionsAsync(); if (permission.status !== 'granted') { setNotice('locationDenied'); return false; }
       const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
       if (position.coords.accuracy !== null && position.coords.accuracy > 500) { setNotice('locationDenied'); return false; }
-      setOrigin({ latitude: position.coords.latitude, longitude: position.coords.longitude }); return true;
+      setOrigin({ latitude: position.coords.latitude, longitude: position.coords.longitude }); setNotice('originSet'); return true;
     } catch { setNotice('locationDenied'); return false; }
   };
   const value: AppState = { language, setLanguage, t: (k, values) => translate(k, language, values), favorites, toggleFavorite: id => setFavorites(previous => previous.includes(id) ? previous.filter(x => x !== id) : [...previous, id]), radius, setRadius, places, loading, error, reload, origin, setOrigin, locate, demo, notice, setNotice };

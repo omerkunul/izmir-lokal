@@ -25,7 +25,7 @@ Her dilim tek başına çalışır, test edilir ve ayrı commit olur.
 | M1 ✓ | Android dev build | JDK + SDK + emülatör kurulu, `expo run:android` başarılı, uygulama emülatörde açılıyor, ekran görüntüsü alındı |
 | M2 ✓ | Native'den yerel API'ye erişim | Emülatör ve gerçek cihaz Metro host IP'si üzerinden `server` API'sine ulaşıyor; demo ve gerçek katalog listesi native'de doluyor |
 | M3 ✓ | Native harita doğrulaması | MapLibre native haritası OpenFreeMap karolarıyla çiziliyor, işaretçiler ve seçim çalışıyor, hata/yeniden dene akışı görülüyor |
-| M4 | Konum ve mesafe | İzin isteme, reddetme, "en yakın" sıralaması ve emülatör konumuyla mesafe gösterimi doğrulanıyor |
+| M4 ✓ | Konum ve mesafe | İzin isteme, reddetme, "en yakın" sıralaması ve emülatör konumuyla mesafe gösterimi doğrulanıyor |
 | M5 | Rota deep linkleri | Google Maps ve Moovit Android/iOS'ta doğru URL ile açılıyor; uygulama yoksa web/mağaza yedeği; Android `<queries>` |
 | M6 | Admin mobilde | Giriş, token'ın SecureStore'da kalması, görsel seçme/yükleme, kaydet/doğrula/yayınla native'de çalışıyor |
 | M7 | Mobil UI cilası | Güvenli alanlar, klavye kaçınma, geri hareketi, küçük ekran düzeni; ekran görüntüleriyle tasarıma (kırmızı #C8102E, köşesiz) karşı kontrol |
@@ -37,6 +37,7 @@ Her dilim tek başına çalışır, test edilir ve ayrı commit olur.
 - `app.json`: `plugins` sonuna `./plugins/android-package-fix.cjs` eklendi (M1).
 - `package.json`: `android:api` script'i (`adb reverse tcp:8787 tcp:8787`) eklendi (M2).
 - `src/screens/Discovery.tsx` (yalnız telefon dalı, `!desktop`): harita modunda başlık gizli, harita dış ScrollView'sız kalan alanı dolduruyor; seçili mekan kartı haritanın altına yapışık katman. Liste modu tek ScrollView'da (M3).
+- `src/state.tsx` `locate()`: konum alınınca `originSet` bildirimi gösteriliyor; önceki "konum yok" uyarısı ekranda kalmıyor (M4).
 - `scripts/android-env.sh`: `ANDROID_AVD_HOME` ve `emulator` PATH'e eklendi; `scripts/android-setup.sh` emülatör + sistem imajı kuruyor ve iç içe açılan NDK klasörünü düzeltiyor; yeni `scripts/android-emulator.sh`.
 
 ## Günlük
@@ -48,6 +49,8 @@ Her dilim tek başına çalışır, test edilir ve ayrı commit olur.
 - 2026-10-02 M3 bitti: MapLibre native, OpenFreeMap karolarıyla çiziliyor; 3 demo işaretçisi görünüyor, işaretçiye dokununca seçiliyor (koyu renk), kamera ortalıyor, kart açılıyor, karta dokununca detay sayfası geliyor. Telefonda harita, sayfa ScrollView'u içinde 480px'lik bir kutuydu ve kaydırma ile çakışıyordu; artık kalan ekranı dolduruyor. Doğrulanmayan: harita yükleme hatası/yeniden dene akışı.
 - Not: Metro'yu `CI=1` ile başlatınca dosya izleme kapanıyor; değişiklik görmek için `CI` olmadan başlatılmalı.
 - M7 için not: telefonda harita modunda üst kontroller ekranın yarısını alıyor; seçili kart işaretçiyi örtüyor.
+- 2026-10-02 M4 bitti (emülatör, `adb emu geo fix 27.1384 38.4237`): izin reddedilince "Standort nicht verfügbar…" uyarısı çıkıyor; izin verilince mesafeler görünüyor (461 m, 1,1 km) ve "Nächste zuerst" sıralaması doğru. Düzeltilen: başarılı konumdan sonra eski ret uyarısı ekranda kalıyordu.
+- 2026-10-02: Dev build kullanıcının Xiaomi telefonuna (USB, `adb reverse`) kuruldu ve açıldı. Xiaomi'de Geliştirici seçeneklerinde "USB üzerinden yükle" açık olmalı, yoksa `INSTALL_FAILED_USER_RESTRICTED`.
 
 ## Android'i çalıştırma
 
