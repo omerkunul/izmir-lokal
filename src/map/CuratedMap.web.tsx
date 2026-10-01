@@ -7,7 +7,7 @@ import type { CuratedMapProps } from './types';
 import { colors, common, fonts } from '../theme';
 import { useApp } from '../state';
 
-export default function CuratedMap({ places, selectedId, onSelect, origin, onPickOrigin, highlightedId }: CuratedMapProps) {
+export default function CuratedMap({ places, selectedId, onSelect, origin, onPickOrigin, highlightedId, sights = [] }: CuratedMapProps) {
   const container = useRef<HTMLDivElement>(null); const map = useRef<maplibregl.Map | null>(null); const markers = useRef<maplibregl.Marker[]>([]);
   const [error, setError] = useState(false); const [revision, setRevision] = useState(0); const { t, language } = useApp();
   const picking = useRef(onPickOrigin); picking.current = onPickOrigin;
@@ -37,12 +37,19 @@ export default function CuratedMap({ places, selectedId, onSelect, origin, onPic
       button.addEventListener('click', event => { event.stopPropagation(); onSelect(v); });
       markers.current.push(new maplibregl.Marker({ element: button }).setLngLat([v.coordinates!.longitude, v.coordinates!.latitude]).addTo(map.current!));
     });
+    sights.filter(v => v.coordinates && v.status === 'published').forEach(v => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.setAttribute('aria-label', v.name);
+      Object.assign(button.style, { background: selectedId === v.id ? colors.ink : colors.white, width: '24px', height: '24px', border: `3px solid ${colors.ink}`, borderRadius: '0', cursor: 'pointer', padding: '0' });
+      button.addEventListener('click', event => { event.stopPropagation(); onSelect(v); });
+      markers.current.push(new maplibregl.Marker({ element: button }).setLngLat([v.coordinates!.longitude, v.coordinates!.latitude]).addTo(map.current!));
+    });
     if (origin) {
       const element = document.createElement('div'); Object.assign(element.style, { width: '14px', height: '14px', border: '3px solid white', background: colors.ink });
       markers.current.push(new maplibregl.Marker({ element }).setLngLat([origin.longitude, origin.latitude]).addTo(map.current));
     }
     return () => { markers.current.forEach(m => m.remove()); markers.current = []; };
-  }, [places, selectedId, highlightedId, origin, revision, language]);
+  }, [places, sights, selectedId, highlightedId, origin, revision, language]);
   // Frame the current results whenever the result set (not the selection) changes.
   const placeKey = places.filter(v => v.coordinates && v.status === 'published').map(v => v.id).join();
   useEffect(() => {

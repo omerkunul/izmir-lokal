@@ -18,7 +18,7 @@ Local run: `npm run server` (API on :8787) and `expo start --web --port 8082` (t
 | W1 | Desktop list scroll fix | Desktop list mode scrolls as one page; map mode keeps a fixed split with its own scrolling list. `src/screens/Discovery.tsx` | done |
 | W2 | Shareable URL state | Search, category, filters, sort and list/map view live in the URL query on web, so reload, back and shared links keep them; `?demo=1` survives navigation. Pure encode/decode in `src/domain/query.ts` with tests. | done |
 | W3 | Map and list in sync (desktop) | Hovering a row highlights its marker, clicking a marker scrolls its row into view, the map frames the current results. `src/map/CuratedMap.web.tsx` (+ optional prop in `src/map/types.ts`). | done |
-| W3b | Sights on the map | Optional layer of published sights with their own marker style; selecting one opens it. | todo |
+| W3b | Sights on the map | Web map has a "Sehenswürdigkeiten / Ziyaret noktaları" toggle that adds published sights as outlined square markers; selecting one shows it under the map and opens its detail. | done |
 | W4 | Page titles, meta and 404 | Per-route document title and description in both languages, `+not-found` route with a way back. `src/web/usePageMeta.ts`, `src/app/+not-found.tsx` | done |
 | W5 | Admin on web | Unsaved-changes guard (beforeunload + in-app back asks first), search in the admin list (Turkish-insensitive). Enter already submitted login. `src/app/admin.tsx` | done |
 | W6 | Static export and hosting | `npm run export:web` builds, the `dist/` bundle serves with SPA fallback so `/venue/:id` and `/admin` deep links work; hosting notes in `docs/web-hosting.md`, `public/_redirects` for Netlify/Cloudflare Pages. | done |
@@ -36,3 +36,4 @@ The web thread tests admin flows against a throwaway API on :8788 with a generat
 - W5: `src/app/admin.tsx` (shared screen): snapshot-based dirty tracking, leave-confirmation sheet, list search; `src/i18n/messages.ts` adds `adminSearch`, `unsavedTitle`, `unsavedText`, `discardChanges`, `keepEditing`.
 - W8: `package.json` `export:web` script sets `EXPO_UNSTABLE_TREE_SHAKING=1 EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1` (web export only; native builds unaffected). If a future Expo upgrade breaks the export, drop the two variables.
 - W7: `src/theme.ts` `muted` #92636D → #8C5D67 (all platforms); `accessibilityRole="header"` on Sheet title (`src/components/ui.tsx`), Discovery title, venue name and admin title.
+- W3b: `src/map/types.ts` optional `sights`; `src/i18n/messages.ts` `showSights`; Discovery shows the toggle only on web (`Platform.OS === 'web'`) — the mobile thread can enable it once the native map renders `sights`.
