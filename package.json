@@ -48,6 +48,7 @@
     "export:web": "node scripts/prepare-map.mjs && EXPO_UNSTABLE_TREE_SHAKING=1 EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1 expo export --platform web --output-dir dist",
     "start": "expo start",
     "android": "expo run:android",
+    "android:api": "adb reverse tcp:8787 tcp:8787",
     "ios": "expo run:ios",
     "web": "expo start --web",
     "server": "node --env-file-if-exists=.env.local --experimental-strip-types server/dev.ts",

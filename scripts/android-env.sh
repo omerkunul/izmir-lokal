@@ -22,6 +22,7 @@ exec env \
   ANDROID_HOME="$android_sdk_root" \
   ANDROID_SDK_ROOT="$android_sdk_root" \
   ANDROID_USER_HOME="$android_tools_root/user" \
+  ANDROID_AVD_HOME="$android_tools_root/avd" \
   GRADLE_USER_HOME="$android_tools_root/gradle" \
-  PATH="$android_java_root/bin:$android_sdk_root/platform-tools:$android_sdk_root/cmdline-tools/latest/bin:$PATH" \
+  PATH="$android_java_root/bin:$android_sdk_root/platform-tools:$android_sdk_root/emulator:$android_sdk_root/cmdline-tools/latest/bin:$PATH" \
   "$@"

@@ -35,7 +35,8 @@
       "expo-font",
       "@maplibre/maplibre-react-native",
       ["expo-location", { "locationWhenInUsePermission": "Lokal nutzt deinen Standort für Entfernungen. / Lokal, mesafeleri hesaplamak için konumunu kullanır." }],
-      ["expo-image-picker", { "photosPermission": "Fotos für Orte auswählen. / Mekanlar için fotoğraf seç.", "cameraPermission": false, "microphonePermission": false }]
+      ["expo-image-picker", { "photosPermission": "Fotos für Orte auswählen. / Mekanlar için fotoğraf seç.", "cameraPermission": false, "microphonePermission": false }],
+      "./plugins/android-package-fix.cjs"
     ]
   }
 }

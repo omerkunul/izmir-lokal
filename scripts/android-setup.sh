@@ -45,7 +45,14 @@ fi
 "$android_project_root/scripts/android-env.sh" sdkmanager \
   --sdk_root="$android_tools_root/sdk" \
   'platform-tools' 'platforms;android-36' 'build-tools;36.0.0' \
-  'ndk;27.1.12297006' 'cmake;3.22.1' < <(yes)
+  'ndk;27.1.12297006' 'cmake;3.22.1' \
+  'emulator' 'system-images;android-36;google_apis;arm64-v8a' < <(yes)
+
+# Some sdkmanager builds unpack the NDK one level too deep (ndk/<version>/android-ndk-r27b).
+android_ndk="$android_tools_root/sdk/ndk/27.1.12297006"
+if [[ ! -f "$android_ndk/source.properties" && -d "$android_ndk/android-ndk-r27b" ]]; then
+  (shopt -s dotglob; mv "$android_ndk/android-ndk-r27b"/* "$android_ndk/" && rmdir "$android_ndk/android-ndk-r27b")
+fi
 
 "$android_project_root/scripts/android-env.sh" sdkmanager \
   --sdk_root="$android_tools_root/sdk" --list_installed
