@@ -23,7 +23,7 @@ Local run: `npm run server` (API on :8787) and `expo start --web --port 8082` (t
 | W5 | Admin on web | Unsaved-changes guard (beforeunload + in-app back asks first), search in the admin list (Turkish-insensitive). Enter already submitted login. `src/app/admin.tsx` | done |
 | W6 | Static export and hosting | `npm run export:web` builds, the `dist/` bundle serves with SPA fallback so `/venue/:id` and `/admin` deep links work; hosting notes in `docs/web-hosting.md`, `public/_redirects` for Netlify/Cloudflare Pages. | done |
 | W8 | Bundle diet | The web bundle was 4.7 MB minified (0.94 MB gzip) because every lucide icon was included. `export:web` now enables Expo's (still experimental) Metro tree shaking: 2.6 MB minified, 0.71 MB gzip, rendered and checked without console errors. Remaining weight is mostly maplibre-gl, react-native-web and supabase-js. | done |
-| W7 | Accessibility pass | Escape closes sheets, focus returns to the trigger, map markers have names and keyboard focus, contrast check of muted text. | todo |
+| W7 | Accessibility pass | Checked: Escape closes sheets, focus moves into the dialog and returns to the trigger, map markers are named buttons. Fixed: muted text was 4.49:1 on pale red (now 4.9:1), page and sheet titles are now headings. | done |
 
 ## Testing admin locally
 The web thread tests admin flows against a throwaway API on :8788 with a generated test password (its own SQLite file outside the repo) and starts web with `EXPO_PUBLIC_API_URL=http://localhost:8788`, so the shared `.local/` dev data is never touched.
@@ -35,3 +35,4 @@ The web thread tests admin flows against a throwaway API on :8788 with a generat
 - W4: `src/i18n/messages.ts` adds `pageNotFound`, `pageNotFoundText`, `toStart` (tr+de); new route `src/app/+not-found.tsx` (all platforms); `usePageMeta` calls in Discovery, venue detail and admin (no-op on native).
 - W5: `src/app/admin.tsx` (shared screen): snapshot-based dirty tracking, leave-confirmation sheet, list search; `src/i18n/messages.ts` adds `adminSearch`, `unsavedTitle`, `unsavedText`, `discardChanges`, `keepEditing`.
 - W8: `package.json` `export:web` script sets `EXPO_UNSTABLE_TREE_SHAKING=1 EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1` (web export only; native builds unaffected). If a future Expo upgrade breaks the export, drop the two variables.
+- W7: `src/theme.ts` `muted` #92636D → #8C5D67 (all platforms); `accessibilityRole="header"` on Sheet title (`src/components/ui.tsx`), Discovery title, venue name and admin title.
