@@ -12,12 +12,14 @@ import { Button, Choice, Field, Select, Sheet } from '../components/ui';
 import { VenueImage } from '../components/VenueImage';
 import { colors, common, fonts } from '../theme';
 import { errorMessage } from '../i18n/messages';
+import { usePageMeta } from '../web/usePageMeta';
 
 export default function Admin() {
   const { t, language, demo, reload, setNotice } = useApp(); const { width } = useWindowDimensions(); const desktop = width >= 900;
   const [authenticated, setAuthenticated] = useState(false); const [loading, setLoading] = useState(true); const [busy, setBusy] = useState(false);
   const [email, setEmail] = useState(''); const [password, setPassword] = useState(''); const [error, setError] = useState<string | null>(null);
   const [records, setRecords] = useState<Venue[]>([]); const [record, setRecord] = useState<Venue | null>(null); const [tab, setTab] = useState('all');
+  usePageMeta(t('admin'));
   const [contentLanguage, setContentLanguage] = useState<Language>(language); const [photoUrl, setPhotoUrl] = useState(''); const [confirmDelete, setConfirmDelete] = useState(false);
   const refresh = async () => { setRecords(await repository.list(true)); await reload(); };
   useEffect(() => { repository.session().then(async admin => { setAuthenticated(admin); if (admin) setRecords(await repository.list(true)); }).catch(() => {}).finally(() => setLoading(false)); }, []);

@@ -7,6 +7,7 @@ import { useApp } from '../state';
 import { selectRestaurants } from '../domain/discovery';
 import { emptyFilters, type Filters, type Sort, type Venue } from '../domain/types';
 import { decodeDiscovery, encodeDiscovery } from '../domain/query';
+import { usePageMeta } from '../web/usePageMeta';
 import { VenueRow } from '../components/VenueRow';
 import { FilterSheet } from '../components/FilterSheet';
 import { Button, Choice, Select } from '../components/ui';
@@ -15,6 +16,7 @@ import CuratedMap from '../map/CuratedMap';
 export default function Discovery({ favoritesOnly = false }: { favoritesOnly?: boolean }) {
   const { t, language, places, favorites, loading, error, reload, origin, locate, setOrigin, setNotice } = useApp();
   const { width } = useWindowDimensions(); const desktop = width >= 900;
+  usePageMeta(favoritesOnly ? t('favorites') : undefined, t(favoritesOnly ? 'favoriteIntro' : 'intro'));
   const params = useLocalSearchParams();
   const [initial] = useState(() => decodeDiscovery(params));
   const [mode, setMode] = useState<'list' | 'map'>(initial.mode);

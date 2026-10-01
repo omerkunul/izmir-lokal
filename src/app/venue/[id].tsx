@@ -11,12 +11,14 @@ import { amenityKeys, type Provider } from '../../domain/types';
 import { nearbySights } from '../../domain/discovery';
 import { formatDistance } from '../../i18n/messages';
 import { navigationUrl } from '../../domain/links';
+import { usePageMeta } from '../../web/usePageMeta';
 
 export default function VenueDetail() {
   const { id } = useLocalSearchParams<{ id: string }>(); const { width } = useWindowDimensions(); const desktop = width >= 900;
   const { places, t, language, loading, favorites, toggleFavorite, radius, setRadius, origin, setNotice, demo } = useApp();
   const [routes, setRoutes] = useState(false);
   const venue = places.find(v => v.id === id);
+  usePageMeta(venue ? venue.name : loading ? undefined : t('notFound'), venue?.description[language]);
   if (!venue) return <View style={common.center}>{loading ? <ActivityIndicator color={colors.red} /> : <><Text style={common.heading}>{t('notFound')}</Text><Button title={t('back')} onPress={() => router.replace('/')} style={{ marginTop: 20 }} /></>}</View>;
   const saved = favorites.includes(venue.id); const nearby = nearbySights(venue, places, radius);
   const launch = async (provider: Provider) => {
