@@ -45,7 +45,7 @@
     "postinstall": "node scripts/prepare-map.mjs",
     "prestart": "node scripts/prepare-map.mjs",
     "preweb": "node scripts/prepare-map.mjs",
-    "export:web": "node scripts/prepare-map.mjs && expo export --platform web --output-dir dist",
+    "export:web": "node scripts/prepare-map.mjs && EXPO_UNSTABLE_TREE_SHAKING=1 EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1 expo export --platform web --output-dir dist",
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",

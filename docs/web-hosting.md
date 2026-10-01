@@ -14,4 +14,4 @@ so the host must answer unknown paths with `index.html` and status 200 (an SPA r
 - nginx: `location / { try_files $uri /index.html; }`.
 
 ## Checked on 2026-10-01
-Production export served with an SPA fallback: `/venue/<id>` and unknown paths load the app, the 404 and "not found" screens render with page titles, the map loads its worker from `/maplibre/` and tiles from OpenFreeMap, no console errors. Bundle: 4.7 MB minified JS (≈0.9 MB gzip) — see slice W8.
+Production export served with an SPA fallback: `/venue/<id>` and unknown paths load the app, the 404 and "not found" screens render with page titles, the map loads its worker from `/maplibre/` and tiles from OpenFreeMap, no console errors. Bundle with tree shaking (W8): 2.6 MB minified JS, ≈0.71 MB gzip.
