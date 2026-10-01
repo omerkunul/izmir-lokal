@@ -21,7 +21,8 @@ Local run: `npm run server` (API on :8787) and `expo start --web --port 8082` (t
 | W3b | Sights on the map | Optional layer of published sights with their own marker style; selecting one opens it. | todo |
 | W4 | Page titles, meta and 404 | Per-route document title and description in both languages, `+not-found` route with a way back. `src/web/usePageMeta.ts`, `src/app/+not-found.tsx` | done |
 | W5 | Admin on web | Unsaved-changes guard (beforeunload + in-app back asks first), search in the admin list (Turkish-insensitive). Enter already submitted login. `src/app/admin.tsx` | done |
-| W6 | Static export and hosting | `npm run export:web` builds, the `dist/` bundle serves with SPA fallback so `/venue/:id` and `/admin` deep links work; hosting notes (rewrites) in README/docs. | todo |
+| W6 | Static export and hosting | `npm run export:web` builds, the `dist/` bundle serves with SPA fallback so `/venue/:id` and `/admin` deep links work; hosting notes in `docs/web-hosting.md`, `public/_redirects` for Netlify/Cloudflare Pages. | done |
+| W8 | Bundle diet | The web bundle is 4.7 MB minified because every lucide icon (~1,800) is included; import icons per file or enable tree shaking, then re-measure. | todo |
 | W7 | Accessibility pass | Escape closes sheets, focus returns to the trigger, map markers have names and keyboard focus, contrast check of muted text. | todo |
 
 ## Testing admin locally
